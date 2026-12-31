@@ -55,7 +55,7 @@ Optimized for desktops, tablets, and smartphones.
 # 📂 Project Structure
 
 ```bash
-neon-weather-board/
+javascript-weather-board/
 │
 ├── index.html
 ├── style.css
