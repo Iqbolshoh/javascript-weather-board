@@ -1,16 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: radial-gradient(circle at top, #0f172a, #000) fixed;
+}
+
 body {
   margin: 0;
-  font-family: "Segoe UI";
-  background: radial-gradient(circle at top, #0f172a, #000);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   color: cyan;
 }
 
 header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   padding: 20px 50px;
   background: rgba(255,255,255,0.05);
   backdrop-filter: blur(10px);
+}
+
+.logo {
+  white-space: nowrap;
+  color: cyan;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 nav a {
@@ -20,23 +40,30 @@ nav a {
   opacity: 0.7;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
   opacity: 1;
+}
+
+nav a[aria-current="page"] {
+  text-shadow: 0 0 10px cyan;
 }
 
 .hero {
   text-align: center;
-  padding: 70px;
+  padding: 70px 20px;
 }
 
 .hero h1 {
   font-size: 40px;
+  margin-top: 0;
   text-shadow: 0 0 20px cyan;
 }
 
 .card {
-  width: 400px;
-  margin: auto;
+  width: calc(100% - 40px);
+  max-width: 400px;
+  margin: 0 auto;
   padding: 25px;
   background: rgba(0,0,0,0.5);
   border: 1px solid cyan;
@@ -45,11 +72,22 @@ nav a:hover {
   text-align: center;
 }
 
+.page-card {
+  margin-top: 70px;
+}
+
+.input-box {
+  display: flex;
+  gap: 8px;
+}
+
 input {
+  flex: 1;
+  min-width: 0;
   padding: 12px;
   border: none;
   border-radius: 8px;
-  width: 70%;
+  font: inherit;
 }
 
 button {
@@ -57,12 +95,53 @@ button {
   border: none;
   background: cyan;
   cursor: pointer;
+  font: inherit;
   font-weight: bold;
   border-radius: 8px;
 }
 
+#result {
+  margin-top: 16px;
+}
+
+#result:empty {
+  margin-top: 0;
+}
+
+.page {
+  width: calc(100% - 40px);
+  max-width: 700px;
+  margin: 70px auto 0;
+  text-align: center;
+}
+
+.page a {
+  color: cyan;
+}
+
 footer {
+  margin-top: auto;
   text-align: center;
   padding: 30px;
   opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
 }
