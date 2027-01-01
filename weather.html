@@ -1,10 +1,38 @@
-!<section class="box">
-  <h2>Search Weather</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather — WeatherX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <input id="city" placeholder="Enter city">
-  <button onclick="getWeather()">Search</button>
+<header>
+  <a class="logo" href="index.html">⚡ WeatherX</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="weather.html" aria-current="page">Weather</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-  <div id="result"></div>
+<section id="weather" class="card page-card">
+  <h2>Search City</h2>
+
+  <form class="input-box" id="search-form">
+    <input id="city" type="text" placeholder="Enter city name..." aria-label="City name" autocomplete="off" required>
+    <button type="submit">Search</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
 </section>
 
+<footer>
+  <p>© 2026 WeatherX Pro</p>
+</footer>
+
 <script src="script.js"></script>
+</body>
+</html>
